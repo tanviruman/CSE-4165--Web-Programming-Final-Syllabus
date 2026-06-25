@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE 4165 — Final Exam Survival Guide: JS + PHP + MySQL</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8f9fa;
+    --surface2: #f0f2f5;
+    --border: #e2e6ea;
+    --text: #1a1d23;
+    --text-muted: #6c757d;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --green: #16a34a;
+    --green-light: #f0fdf4;
+    --orange: #ea580c;
+    --orange-light: #fff7ed;
+    --red: #dc2626;
+    --red-light: #fef2f2;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --yellow: #ca8a04;
+    --yellow-light: #fefce8;
+    --teal: #0891b2;
+    --teal-light: #ecfeff;
+    --code-bg: #1e1e2e;
+    --code-text: #cdd6f4;
+    --code-keyword: #89b4fa;
+    --code-string: #a6e3a1;
+    --code-attr: #fab387;
+    --code-comment: #6c7086;
+    --code-tag: #f38ba8;
+    --code-value: #f9e2af;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Sora', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed; left: 0; top: 0; width: 244px; height: 100vh;
+    background: var(--text); overflow-y: auto; z-index: 100; padding: 20px 0;
+  }
+  .sidebar-brand { padding: 0 20px 18px; border-bottom: 1px solid #2d3748; margin-bottom: 10px; }
+  .sidebar-brand span { display: block; font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #64748b; text-transform: uppercase; margin-bottom: 3px; }
+  .sidebar-brand strong { font-size: 13px; color: #e2e8f0; font-weight: 600; }
+  .sidebar-section { padding: 8px 20px 2px; font-size: 9px; font-weight: 700; letter-spacing: 2px; color: #475569; text-transform: uppercase; margin-top: 6px; }
+  .sidebar a { display: flex; align-items: center; gap: 7px; padding: 6px 20px; color: #94a3b8; text-decoration: none; font-size: 12px; font-weight: 400; transition: all 0.15s; border-left: 2px solid transparent; }
+  .sidebar a:hover { color: #fff; background: rgba(37,99,235,0.15); border-left-color: var(--accent); }
+  .sidebar a .badge { margin-left: auto; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 20px; background: #dc2626; color: white; }
+  .sidebar a .badge.green { background: #16a34a; }
+  .sidebar a .badge.orange { background: #ea580c; }
+
+  /* ── MAIN ── */
+  .main { margin-left: 244px; }
+
+  /* ── HERO ── */
+  .hero { background: var(--text); padding: 52px 60px 44px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%); border-radius: 50%; }
+  .hero::after { content: ''; position: absolute; bottom: -40px; left: 200px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%); border-radius: 50%; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(124,58,237,0.2); color: #c4b5fd; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .hero h1 { font-size: 34px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 10px; }
+  .hero h1 span { color: #a78bfa; }
+  .hero p { color: #94a3b8; font-size: 14px; max-width: 620px; margin-bottom: 26px; }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .stat-num { font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 700; color: #a78bfa; }
+  .stat-label { font-size: 10px; color: #64748b; font-weight: 600; letter-spacing: 0.5px; }
+
+  /* ── CONTENT ── */
+  .content { padding: 40px 60px; max-width: 1100px; }
+  .section-title { font-size: 21px; font-weight: 800; color: var(--text); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .section-title .icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .section-subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 22px; }
+  .section-divider { height: 1px; background: var(--border); margin: 44px 0 38px; }
+  .anchor-target { scroll-margin-top: 20px; }
+
+  /* ── TIMETABLE ── */
+  .timetable { display: grid; gap: 9px; margin-bottom: 16px; }
+  .time-slot { display: grid; grid-template-columns: 80px 1fr 140px; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
+  .time-slot.high { border-left: 3px solid var(--red); }
+  .time-slot.med { border-left: 3px solid var(--orange); }
+  .time-slot.low { border-left: 3px solid var(--green); }
+  .slot-hour { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+  .slot-content h4 { font-size: 13px; font-weight: 700; margin-bottom: 1px; }
+  .slot-content p { font-size: 11px; color: var(--text-muted); }
+  .slot-priority { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-align: center; letter-spacing: 0.5px; }
+  .priority-critical { background: var(--red-light); color: var(--red); }
+  .priority-high { background: var(--orange-light); color: var(--orange); }
+  .priority-medium { background: var(--accent-light); color: var(--accent); }
+  .priority-review { background: var(--green-light); color: var(--green); }
+
+  /* ── CODE ── */
+  pre { background: var(--code-bg); border-radius: 10px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.65; margin: 12px 0; }
+  pre .line-header { background: #181825; padding: 8px 16px; font-size: 10px; color: #6c7086; letter-spacing: 1px; font-weight: 700; display: flex; justify-content: space-between; border-radius: 10px 10px 0 0; border-bottom: 1px solid #313244; }
+  pre code { display: block; padding: 16px; color: var(--code-text); }
+  .kw { color: var(--code-keyword); }
+  .tag { color: var(--code-tag); }
+  .attr { color: var(--code-attr); }
+  .val { color: var(--code-value); }
+  .str { color: var(--code-string); }
+  .cmt { color: var(--code-comment); font-style: italic; }
+  .prop { color: #cba6f7; }
+  .num { color: #f9e2af; }
+  .fn { color: #89dceb; }
+
+  /* ── CALLOUT ── */
+  .callout { border-radius: 10px; padding: 13px 15px; display: flex; gap: 11px; margin: 11px 0; font-size: 13px; }
+  .callout-icon { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body strong { display: block; margin-bottom: 2px; font-size: 13px; }
+  .callout-body p { font-size: 12px; opacity: 0.85; }
+  .callout.tip { background: var(--green-light); color: var(--green); border: 1px solid #bbf7d0; }
+  .callout.warn { background: var(--orange-light); color: var(--orange); border: 1px solid #fed7aa; }
+  .callout.info { background: var(--accent-light); color: var(--accent); border: 1px solid #bfdbfe; }
+  .callout.danger { background: var(--red-light); color: var(--red); border: 1px solid #fecaca; }
+  .callout.purple { background: var(--purple-light); color: var(--purple); border: 1px solid #ddd6fe; }
+  .callout.yellow { background: var(--yellow-light); color: var(--yellow); border: 1px solid #fde68a; }
+
+  /* ── NOTE CARDS ── */
+  .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .notes-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .note-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg); }
+  .note-card-header { padding: 12px 16px; display: flex; align-items: center; gap: 9px; border-bottom: 1px solid var(--border); }
+  .note-card-header h3 { font-size: 13px; font-weight: 700; }
+  .note-icon { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .note-card-body { padding: 14px 16px; }
+  .prop-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 6px 0; }
+  .prop-table th { background: var(--surface2); padding: 6px 9px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-align: left; color: var(--text-muted); }
+  .prop-table td { padding: 6px 9px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 11.5px; }
+  .prop-table tr:last-child td { border-bottom: none; }
+  .prop-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+  /* ── FULL CODE SECTION ── */
+  .full-code-section { background: var(--surface); border-radius: 12px; padding: 22px; margin-bottom: 22px; border: 1px solid var(--border); }
+  .full-code-section h3 { font-size: 14px; font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+  .full-code-section p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
+
+  /* ── EXAM PROBLEM ── */
+  .exam-problem { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 26px; overflow: hidden; }
+  .exam-header { background: var(--surface); padding: 15px 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); }
+  .exam-header-left h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .exam-header-left p { font-size: 11.5px; color: var(--text-muted); }
+  .exam-marks { background: var(--accent); color: white; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .exam-marks.php { background: var(--purple); }
+  .exam-marks.mysql { background: var(--teal); }
+  .exam-body { padding: 18px 20px; }
+  .step { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+  .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: white; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .step-content h4 { font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+  .step-content p { font-size: 12px; color: var(--text-muted); }
+
+  /* ── TAGS ── */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+  .tag-pill { font-size: 10.5px; font-weight: 600; padding: 2px 9px; border-radius: 20px; border: 1px solid currentColor; }
+  .tag-pill.blue { color: var(--accent); background: var(--accent-light); }
+  .tag-pill.green { color: var(--green); background: var(--green-light); }
+  .tag-pill.orange { color: var(--orange); background: var(--orange-light); }
+  .tag-pill.red { color: var(--red); background: var(--red-light); }
+  .tag-pill.purple { color: var(--purple); background: var(--purple-light); }
+  .tag-pill.teal { color: var(--teal); background: var(--teal-light); }
+
+  /* ── PROGRESS ── */
+  .progress-visual { margin: 10px 0; }
+  .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 11.5px; }
+  .progress-label { width: 160px; flex-shrink: 0; color: var(--text-muted); }
+  .progress-track { flex: 1; height: 5px; background: var(--border); border-radius: 3px; }
+  .progress-fill { height: 100%; border-radius: 3px; }
+  .progress-pct { width: 36px; text-align: right; font-weight: 700; font-size: 10.5px; }
+
+  /* ── FORMULA BOX ── */
+  .formula-box { background: var(--code-bg); border-radius: 8px; padding: 14px 18px; margin: 10px 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--code-text); line-height: 1.9; }
+  .formula-box .f-step { color: #a6e3a1; }
+  .formula-box .f-var { color: #89b4fa; }
+  .formula-box .f-fn { color: #89dceb; }
+  .formula-box .f-comment { color: #6c7086; font-style: italic; }
+
+  /* ── QUICK REF TABLE ── */
+  .qref-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .qref-table th { background: var(--text); color: #e2e8f0; padding: 9px 13px; text-align: left; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; }
+  .qref-table td { padding: 8px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .qref-table tr:nth-child(even) td { background: var(--surface); }
+  .qref-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--accent); font-weight: 600; }
+
+  /* ── PARETO GRID ── */
+  .pareto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .pareto-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: var(--bg); }
+  .pareto-card h4 { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+  .pareto-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .pareto-item:last-child { border-bottom: none; }
+  .pareto-bar-wrap { width: 70px; height: 5px; background: var(--border); border-radius: 3px; }
+  .pareto-bar { height: 100%; border-radius: 3px; background: var(--accent); }
+
+  /* ── PATTERN CARDS ── */
+  .pattern-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .pattern-card { border: 1px solid var(--border); border-radius: 10px; padding: 15px; text-align: center; background: var(--bg); }
+  .pattern-card .p-icon { font-size: 26px; margin-bottom: 7px; }
+  .pattern-card h4 { font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+  .pattern-card p { font-size: 11px; color: var(--text-muted); }
+  .freq-bar { height: 4px; border-radius: 2px; margin-top: 9px; background: var(--border); }
+  .freq-fill { height: 100%; border-radius: 2px; background: var(--purple); }
+
+  /* ── TOPIC BADGE ── */
+  .topic-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .topic-badge.js { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+  .topic-badge.php { background: var(--purple-light); color: var(--purple); border: 1px solid #ddd6fe; }
+  .topic-badge.mysql { background: var(--teal-light); color: var(--teal); border: 1px solid #a5f3fc; }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .content { padding: 20px 16px; }
+    .hero { padding: 28px 16px; }
+    .notes-grid, .notes-grid-3, .pareto-grid, .pattern-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <span>CSE 4165 Final</span>
+    <strong>JS + PHP + MySQL</strong>
+  </div>
+  <div class="sidebar-section">Study Plan</div>
+  <a href="#timetable">⏱ 10-Hour Schedule</a>
+  <a href="#pareto">📊 80/20 Analysis</a>
+  <div class="sidebar-section">JavaScript</div>
+  <a href="#js-basics">🟡 Basics & Variables</a>
+  <a href="#js-arrays">📦 Arrays (map/filter)</a>
+  <a href="#js-dom">🖱 DOM + Event Listeners <span class="badge">HOT</span></a>
+  <a href="#js-patterns">🎮 Exam Patterns</a>
+  <div class="sidebar-section">PHP</div>
+  <a href="#php-basics">🐘 PHP Variables & Echo</a>
+  <a href="#php-forms">📋 Forms + $_POST</a>
+  <a href="#php-ceil">⚡ ceil() Pattern <span class="badge orange">HOT</span></a>
+  <div class="sidebar-section">MySQL</div>
+  <a href="#mysql-connect">🔌 Connection Code</a>
+  <a href="#mysql-select">📖 SELECT + GROUP BY <span class="badge green">HOT</span></a>
+  <a href="#mysql-update">✏️ UPDATE Queries</a>
+  <a href="#mysql-case">🔀 CASE-WHEN</a>
+  <div class="sidebar-section">Full Solutions</div>
+  <a href="#sol-guessing">🎲 Number Guessing (JS)</a>
+  <a href="#sol-password">🔐 Password Checker (JS)</a>
+  <a href="#sol-calorie">🍕 Calorie Tracker (JS)</a>
+  <a href="#sol-bus">🚌 Bus Booking (PHP)</a>
+  <a href="#sol-hospital">🏥 Hospital DB (MySQL)</a>
+  <a href="#sol-hotel">🏨 Hotel Bookings (MySQL)</a>
+  <a href="#boilerplate">🚀 Boilerplates</a>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🎯 Final Exam Emergency Guide</div>
+  <h1>CSE 4165 — <span>JS + PHP + MySQL</span><br>10-Hour Final Survival Plan</h1>
+  <p>Built from your JS lecture, PHP/MySQL lecture, all practice problems, and 4 past final exam patterns. Zero fluff — straight to what gets you marks.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Question Types</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Full Solutions</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Past Papers Analyzed</div></div>
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Hours Planned</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ════════════ TIMETABLE ════════════ -->
+<div id="timetable" class="anchor-target">
+  <div class="section-title"><div class="icon" style="background:#eff6ff;">⏱</div>10-Hour Final Exam Schedule</div>
+  <p class="section-subtitle">Based on exam structure: Q1=JavaScript (10 marks), Q2=PHP Function (10 marks), Q3=PHP+MySQL (10 marks)</p>
+  <div class="timetable">
+    <div class="time-slot high">
+      <div class="slot-hour">Hour 1</div>
+      <div class="slot-content"><h4>JS: DOM + getElementById + innerHTML</h4><p>getElementById, addEventListener, .value, innerHTML — the core of every JS exam</p></div>
+      <div class="slot-priority priority-critical">🔥 CRITICAL</div>
+    </div>
+    <div class="time-slot high">
+      <div class="slot-hour">Hour 2</div>
+      <div class="slot-content"><h4>JS: Global State + Math.random + isNaN</h4><p>Global variables, random numbers, input validation — needed for guessing games</p></div>
+      <div class="slot-priority priority-critical">🔥 CRITICAL</div>
+    </div>
+    <div class="time-slot high">
+      <div class="slot-hour">Hour 3</div>
+      <div class="slot-content"><h4>JS: Regex + String Methods + Scoring</h4><p>/[A-Z]/.test(), /[0-9]/.test(), Math.floor(length/2)*10 — password checker pattern</p></div>
+      <div class="slot-priority priority-critical">🔥 CRITICAL</div>
+    </div>
+    <div class="time-slot high">
+      <div class="slot-hour">Hour 4</div>
+      <div class="slot-content"><h4>PHP: Variables, Forms, Functions, ceil()</h4><p>$_POST, (int) casting, function definition, ceil() formula — the entire PHP Q2 pattern</p></div>
+      <div class="slot-priority priority-critical">🔥 CRITICAL</div>
+    </div>
+    <div class="time-slot high">
+      <div class="slot-hour">Hour 5</div>
+      <div class="slot-content"><h4>MySQL: Connection + CREATE + INSERT</h4><p>mysqli boilerplate, CREATE TABLE, INSERT INTO — needed for every MySQL question</p></div>
+      <div class="slot-priority priority-critical">🔥 CRITICAL</div>
+    </div>
+    <div class="time-slot med">
+      <div class="slot-hour">Hour 6</div>
+      <div class="slot-content"><h4>MySQL: SELECT + GROUP BY + HAVING + ORDER BY</h4><p>COUNT(*), SUM(), GROUP BY, HAVING COUNT > 1, ORDER BY DESC</p></div>
+      <div class="slot-priority priority-high">⚡ HIGH</div>
+    </div>
+    <div class="time-slot med">
+      <div class="slot-hour">Hour 7</div>
+      <div class="slot-content"><h4>MySQL: UPDATE + CASE-WHEN + % increase</h4><p>UPDATE with conditions, Fee*1.10, CASE WHEN THEN ELSE END pattern</p></div>
+      <div class="slot-priority priority-high">⚡ HIGH</div>
+    </div>
+    <div class="time-slot med">
+      <div class="slot-hour">Hour 8</div>
+      <div class="slot-content"><h4>Solve: Bus/Workshop PHP + Hospital MySQL (full)</h4><p>Write both practice problem sets from scratch — all 4 SQL parts</p></div>
+      <div class="slot-priority priority-high">⚡ HIGH</div>
+    </div>
+    <div class="time-slot low">
+      <div class="slot-hour">Hour 9</div>
+      <div class="slot-content"><h4>Solve: Hotel MySQL + Number Guessing JS</h4><p>HAVING, CASE, multiple UPDATE patterns + JS game from memory</p></div>
+      <div class="slot-priority priority-medium">📘 MEDIUM</div>
+    </div>
+    <div class="time-slot low">
+      <div class="slot-hour">Hour 10</div>
+      <div class="slot-content"><h4>Memorize Boilerplates + Final Review</h4><p>PHP connection code, JS listener template, SQL cheat sheet — commit to memory</p></div>
+      <div class="slot-priority priority-review">✅ REVIEW</div>
+    </div>
+  </div>
+  <div class="callout warn">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body"><strong>Exam Structure (3 questions × 10 marks = 30 marks)</strong><p>Q1 = JavaScript with HTML (DOM manipulation game/tracker). Q2 = PHP function with HTML form (resource allocation: ceil() pattern). Q3 = PHP+MySQL (CREATE/INSERT + 4 SQL operations). All follow the same pattern across Fall 2024, Spring 2025, Summer 2025, Fall 2025.</p></div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ════════════ 80/20 ════════════ -->
+<div id="pareto" class="anchor-target">
+  <div class="section-title"><div class="icon" style="background:#fff7ed;">📊</div>80/20 Analysis — What Earns the Marks</div>
+  <p class="section-subtitle">Every concept below appeared in all 4 past final papers. Learn these, ignore nothing else first.</p>
+  <div class="pareto-grid">
+    <div class="pareto-card">
+      <h4>📌 Topic Frequency (4 Papers)</h4>
+      <div class="progress-visual">
+        <div class="progress-row"><span class="progress-label">addEventListener + DOM</span><div class="progress-track"><div class="progress-fill" style="width:100%;background:#dc2626;"></div></div><span class="progress-pct" style="color:#dc2626;">100%</span></div>
+        <div class="progress-row"><span class="progress-label">ceil() PHP pattern</span><div class="progress-track"><div class="progress-fill" style="width:100%;background:#dc2626;"></div></div><span class="progress-pct" style="color:#dc2626;">100%</span></div>
+        <div class="progress-row"><span class="progress-label">GROUP BY + COUNT(*)</span><div class="progress-track"><div class="progress-fill" style="width:100%;background:#dc2626;"></div></div><span class="progress-pct" style="color:#dc2626;">100%</span></div>
+        <div class="progress-row"><span class="progress-label">UPDATE with conditions</span><div class="progress-track"><div class="progress-fill" style="width:100%;background:#ea580c;"></div></div><span class="progress-pct" style="color:#ea580c;">100%</span></div>
+        <div class="progress-row"><span class="progress-label">Global state in JS</span><div class="progress-track"><div class="progress-fill" style="width:95%;background:#d97706;"></div></div><span class="progress-pct" style="color:#d97706;">95%</span></div>
+        <div class="progress-row"><span class="progress-label">ORDER BY DESC</span><div class="progress-track"><div class="progress-fill" style="width:90%;background:#2563eb;"></div></div><span class="progress-pct" style="color:#2563eb;">90%</span></div>
+        <div class="progress-row"><span class="progress-label">CASE-WHEN labels</span><div class="progress-track"><div class="progress-fill" style="width:75%;background:#7c3aed;"></div></div><span class="progress-pct" style="color:#7c3aed;">75%</span></div>
+        <div class="progress-row"><span class="progress-label">Regex password check</span><div class="progress-track"><div class="progress-fill" style="width:75%;background:#0891b2;"></div></div><span class="progress-pct" style="color:#0891b2;">75%</span></div>
+      </div>
+    </div>
+    <div class="pareto-card">
+      <h4>🔁 Exam Q Structure (All Papers)</h4>
+      <div class="pareto-item"><span>Q1: Game with 5-attempt limit (JS)</span><div class="pareto-bar-wrap"><div class="pareto-bar" style="width:90%"></div></div></div>
+      <div class="pareto-item"><span>Q1: Tracker with feedback messages</span><div class="pareto-bar-wrap"><div class="pareto-bar" style="width:85%"></div></div></div>
+      <div class="pareto-item"><span>Q1: Password strength scorer</span><div class="pareto-bar-wrap"><div class="pareto-bar" style="width:80%"></div></div></div>
+      <div class="pareto-item"><span>Q2: Resource allocation (ceil)</span><div class="pareto-bar-wrap"><div class="pareto-bar" style="width:100%"></div></div></div>
+      <div class="pareto-item"><span>Q3 Part1: GROUP BY COUNT</span><div class="pareto-bar-wrap"><div class="pareto-bar" style="width:100%"></div></div></div>
+      <div class="pareto-item"><span>Q3 Part2: UPDATE status if pending</span><div class="pareto-bar-wrap"><div class="pareto-bar" style="width:100%"></div></div></div>
+      <div class="pareto-item"><span>Q3 Part3: % surcharge UPDATE</span><div class="pareto-bar-wrap"><div class="pareto-bar" style="width:100%"></div></div></div>
+      <div class="pareto-item"><span>Q3 Part4: SUM/CASE ORDER BY</span><div class="pareto-bar-wrap"><div class="pareto-bar" style="width:95%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT CRASH NOTES
+══════════════════════════════════════ -->
+<div class="section-title" style="margin-bottom:6px;"><div class="icon" style="background:#fef9c3;">🟡</div>JavaScript Crash Notes</div>
+<p class="section-subtitle">Everything you need for the JS exam question. Type it, don't just read it.</p>
+
+<!-- JS BASICS -->
+<div id="js-basics" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge js">🟡 JavaScript Fundamentals</div>
+    <h3>Variables, Input, Output, Conditions</h3>
+    <p>In the exam, JS runs in the browser. You get input from form inputs (not prompt). You display output using innerHTML.</p>
+    <div class="notes-grid">
+      <div class="note-card">
+        <div class="note-card-header"><div class="note-icon" style="background:#fef9c3;">📝</div><h3>Variable Rules</h3></div>
+        <div class="note-card-body">
+          <table class="prop-table">
+            <tr><th>Syntax</th><th>Use for</th></tr>
+            <tr><td>let x = 5</td><td>Variable that CHANGES (score, count)</td></tr>
+            <tr><td>const PI = 3.14</td><td>Value that NEVER changes</td></tr>
+            <tr><td>Number("42")</td><td>Convert string → number (use for input)</td></tr>
+            <tr><td>parseInt("42")</td><td>Convert string → integer (same idea)</td></tr>
+            <tr><td>isNaN(x)</td><td>Returns true if x is NOT a number</td></tr>
+            <tr><td>Math.floor(x)</td><td>Round down: floor(3.9) = 3</td></tr>
+            <tr><td>Math.random()</td><td>Random 0 to <1 (multiply to scale)</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="note-card">
+        <div class="note-card-header"><div class="note-icon" style="background:#fef9c3;">⚙️</div><h3>Math.random Range Formula</h3></div>
+        <div class="note-card-body">
+          <div class="formula-box">
+<span class="f-comment">// Random integer between Min and Max (inclusive)</span>
+<span class="f-fn">Math</span>.<span class="f-fn">floor</span>(<span class="f-fn">Math</span>.<span class="f-fn">random</span>() * (Max - Min + 1)) + Min
+
+<span class="f-comment">// Example: Random number between 500 and 5000</span>
+<span class="f-var">secretNumber</span> = <span class="f-fn">Math</span>.<span class="f-fn">floor</span>(<span class="f-fn">Math</span>.<span class="f-fn">random</span>() * (5000 - 500 + 1)) + 500;
+
+<span class="f-comment">// Simple 1-100 range:</span>
+<span class="f-var">secretNumber</span> = <span class="f-fn">Math</span>.<span class="f-fn">floor</span>(<span class="f-fn">Math</span>.<span class="f-fn">random</span>() * 100) + 1;</div>
+          <div class="callout danger" style="margin-top:8px;">
+            <div class="callout-icon">🚨</div>
+            <div class="callout-body"><strong>Common Mistake</strong><p>Declaring secretNumber INSIDE the button listener means a NEW number is generated every click. Always declare it OUTSIDE (globally) so it stays fixed.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS ARRAYS -->
+<div id="js-arrays" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge js">🟡 Arrays</div>
+    <h3>Array Methods — push, filter, map, reduce</h3>
+    <p>Arrays hold multiple values. The methods below let you manipulate them without loops.</p>
+    <pre>
+<div class="line-header"><span>ARRAY METHODS — All you need for the exam</span><span>JavaScript</span></div>
+<code><span class="kw">let</span> nums = [<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>];
+
+<span class="cmt">// ── PUSH / POP: Add/Remove from end ──</span>
+nums.<span class="fn">push</span>(<span class="num">50</span>);        <span class="cmt">// [10, 20, 30, 40, 50]</span>
+nums.<span class="fn">pop</span>();          <span class="cmt">// removes 50, back to [10, 20, 30, 40]</span>
+
+<span class="cmt">// ── FILTER: Keep elements that pass a test ──</span>
+<span class="kw">let</span> over25 = nums.<span class="fn">filter</span>(n => n > <span class="num">25</span>);
+<span class="cmt">// [30, 40]</span>
+
+<span class="cmt">// ── MAP: Transform every element ──</span>
+<span class="kw">let</span> doubled = nums.<span class="fn">map</span>(n => n * <span class="num">2</span>);
+<span class="cmt">// [20, 40, 60, 80]</span>
+
+<span class="cmt">// ── REDUCE: Collapse to a single value ──</span>
+<span class="kw">let</span> total = nums.<span class="fn">reduce</span>((sum, n) => sum + n, <span class="num">0</span>);
+<span class="cmt">// 100</span>
+
+<span class="cmt">// ── SORT: Ascending ──</span>
+<span class="kw">let</span> marks = [<span class="num">70</span>, <span class="num">40</span>, <span class="num">90</span>];
+marks.<span class="fn">sort</span>((a, b) => a - b);  <span class="cmt">// [40, 70, 90]</span>
+
+<span class="cmt">// ── Best 2 out of 3 CT marks trick ──</span>
+<span class="kw">let</span> bestTwo = (ct1 + ct2 + ct3) - <span class="fn">Math</span>.<span class="fn">min</span>(ct1, ct2, ct3);</code></pre>
+  </div>
+</div>
+
+<!-- JS DOM -->
+<div id="js-dom" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge js">🟡 DOM — Most Important JS Topic</div>
+    <h3>Event Listeners, getElementById, innerHTML — The Exam Pattern</h3>
+    <p>Every JS exam question follows this 4-step pattern. Memorize the structure, not individual solutions.</p>
+    <div class="callout purple">
+      <div class="callout-icon">🎯</div>
+      <div class="callout-body"><strong>The 4-Step Framework (applies to ALL JS exam questions)</strong><p>Step 1: HTML structure (input + button + output div). Step 2: Global variables at top of JS. Step 3: addEventListener on button. Step 4: Get input value → run logic → update innerHTML.</p></div>
+    </div>
+    <pre>
+<div class="line-header"><span>HTML STRUCTURE — Same for every JS exam question</span><span>HTML</span></div>
+<code><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>My App<span class="tag">&lt;/h2&gt;</span>
+
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">id</span>=<span class="str">"userInput"</span> <span class="attr">placeholder</span>=<span class="str">"Enter value"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">id</span>=<span class="str">"submitBtn"</span><span class="tag">&gt;</span>Submit<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="str">"output"</span><span class="tag">&gt;&lt;/div&gt;</span>
+
+  <span class="cmt">&lt;!-- ALWAYS link script at the BOTTOM of body --&gt;</span>
+  <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="str">"script.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+
+    <pre>
+<div class="line-header"><span>SCRIPT.JS — Universal DOM Template</span><span>JavaScript</span></div>
+<code><span class="cmt">// ── STEP 2: GLOBAL STATE (declared OUTSIDE any function) ──</span>
+<span class="kw">let</span> attempts = <span class="num">0</span>;
+<span class="kw">let</span> runningTotal = <span class="num">0</span>;
+<span class="kw">const</span> MAX_ATTEMPTS = <span class="num">5</span>;
+
+<span class="cmt">// ── STEP 3: EVENT LISTENER on the button ──</span>
+<span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"submitBtn"</span>).<span class="fn">addEventListener</span>(<span class="str">"click"</span>, <span class="kw">function</span>() {
+
+  <span class="cmt">// ── STEP 3a: Get input value ──</span>
+  <span class="kw">let</span> inputField = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"userInput"</span>);
+  <span class="kw">let</span> userValue = <span class="fn">parseInt</span>(inputField.value);
+
+  <span class="cmt">// ── STEP 3b: Validate (ALWAYS check for NaN) ──</span>
+  <span class="kw">if</span> (<span class="fn">isNaN</span>(userValue)) <span class="kw">return</span>;  <span class="cmt">// Stop if not a number</span>
+
+  <span class="cmt">// ── STEP 3c: Update global state ──</span>
+  attempts++;
+  runningTotal += userValue;
+
+  <span class="cmt">// ── STEP 4: Logic + Update output ──</span>
+  <span class="kw">let</span> message = <span class="str">""</span>;
+
+  <span class="kw">if</span> (attempts >= MAX_ATTEMPTS) {
+    message = <span class="str">"Game over! You used all attempts."</span>;
+    inputField.disabled = <span class="kw">true</span>;   <span class="cmt">// Lock the input</span>
+    <span class="kw">this</span>.disabled = <span class="kw">true</span>;          <span class="cmt">// Lock the button ("this" = the button)</span>
+  } <span class="kw">else</span> <span class="kw">if</span> (userValue > <span class="num">100</span>) {
+    message = <span class="str">"Too high!"</span>;
+  } <span class="kw">else</span> <span class="kw">if</span> (userValue < <span class="num">100</span>) {
+    message = <span class="str">"Too low!"</span>;
+  } <span class="kw">else</span> {
+    message = <span class="str">"Correct!"</span>;
+  }
+
+  <span class="cmt">// Update the div's content (use innerHTML for &lt;br&gt; tags)</span>
+  <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"output"</span>).innerHTML =
+    <span class="str">`Attempts: ${attempts} | Total: ${runningTotal} &lt;br&gt; ${message}`</span>;
+
+  <span class="cmt">// Clear input for next entry</span>
+  inputField.value = <span class="str">""</span>;
+});</code></pre>
+
+    <div class="callout danger">
+      <div class="callout-icon">🚨</div>
+      <div class="callout-body"><strong>3 Most Deadly Exam Mistakes in JS</strong><p>1. Declaring global variables INSIDE the listener (they reset on each click). 2. Using .innerHTML without backticks for template literals — use `...${var}...`. 3. Forgetting <code>this.disabled = true</code> to lock the BUTTON (not just the input).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- JS REGEX PATTERNS -->
+<div id="js-patterns" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge js">🟡 Regex + Scoring</div>
+    <h3>Password Strength Logic — Regex Patterns You MUST Know</h3>
+    <p>The password checker question tests regex. These 4 regex patterns cover everything in the exam.</p>
+    <pre>
+<div class="line-header"><span>REGEX PATTERNS + SCORING LOGIC</span><span>JavaScript</span></div>
+<code><span class="kw">let</span> pw = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"passInput"</span>).value;
+
+<span class="cmt">// ── REGEX: Returns true/false ──</span>
+/[<span class="str">A-Z</span>]/.<span class="fn">test</span>(pw)   <span class="cmt">// Has uppercase letter?</span>
+/[<span class="str">a-z</span>]/.<span class="fn">test</span>(pw)   <span class="cmt">// Has lowercase letter?</span>
+/[<span class="str">0-9</span>]/.<span class="fn">test</span>(pw)   <span class="cmt">// Has a digit?</span>
+/[<span class="str">!@#$%^&*</span>]/.<span class="fn">test</span>(pw)  <span class="cmt">// Has special character?</span>
+
+<span class="cmt">// ── SCORING SYSTEM (Spring 2025 exam) ──</span>
+<span class="kw">let</span> score = <span class="num">0</span>;
+
+<span class="kw">if</span> (pw.length < <span class="num">6</span>) {
+  <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"output"</span>).innerText = <span class="str">"Error: Minimum 6 characters required."</span>;
+  <span class="kw">return</span>;  <span class="cmt">// STOP here if too short</span>
+}
+
+score += <span class="fn">Math</span>.<span class="fn">floor</span>(pw.length / <span class="num">2</span>) * <span class="num">10</span>;  <span class="cmt">// +10 per 2 chars</span>
+<span class="kw">if</span> (/[<span class="str">A-Z</span>]/.<span class="fn">test</span>(pw)) score += <span class="num">15</span>;         <span class="cmt">// Uppercase bonus</span>
+<span class="kw">if</span> (/[<span class="str">a-z</span>]/.<span class="fn">test</span>(pw)) score += <span class="num">15</span>;         <span class="cmt">// Lowercase bonus</span>
+<span class="kw">if</span> (/[<span class="str">0-9</span>]/.<span class="fn">test</span>(pw)) score += <span class="num">20</span>;         <span class="cmt">// Number bonus</span>
+<span class="kw">if</span> (/[<span class="str">!@#$%^&*</span>]/.<span class="fn">test</span>(pw)) score += <span class="num">25</span>;  <span class="cmt">// Special char bonus</span>
+
+<span class="cmt">// ── STRENGTH CLASSIFICATION ──</span>
+<span class="kw">let</span> strength = <span class="str">""</span>;
+<span class="kw">if</span>      (score <= <span class="num">30</span>) strength = <span class="str">"Very Weak"</span>;
+<span class="kw">else if</span> (score <= <span class="num">50</span>) strength = <span class="str">"Weak"</span>;
+<span class="kw">else if</span> (score <= <span class="num">70</span>) strength = <span class="str">"Medium"</span>;
+<span class="kw">else if</span> (score <= <span class="num">90</span>) strength = <span class="str">"Strong"</span>;
+<span class="kw">else</span>                  strength = <span class="str">"Very Strong"</span>;
+
+<span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"output"</span>).innerHTML =
+  <span class="str">`Score: ${score} | Strength: ${strength}`</span>;</code></pre>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════
+     PHP CRASH NOTES
+══════════════════════════════════════ -->
+<div class="section-title" style="margin-bottom:6px;"><div class="icon" style="background:#f5f3ff;">🐘</div>PHP Crash Notes</div>
+<p class="section-subtitle">The exam PHP question is ALWAYS the same pattern: HTML form → PHP file with ceil() function.</p>
+
+<!-- PHP BASICS -->
+<div id="php-basics" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge php">🐘 PHP Basics</div>
+    <h3>Variables, Echo, and String Concatenation</h3>
+    <div class="notes-grid">
+      <div class="note-card">
+        <div class="note-card-header"><div class="note-icon" style="background:#f5f3ff;">📌</div><h3>PHP Quick Rules</h3></div>
+        <div class="note-card-body">
+          <table class="prop-table">
+            <tr><th>Rule</th><th>Example</th></tr>
+            <tr><td>All variables start with $</td><td>$name = "Karim";</td></tr>
+            <tr><td>Strings use dot (.) to join</td><td>"Hello " . $name</td></tr>
+            <tr><td>PHP files start with &lt;?php</td><td>&lt;?php ... ?&gt;</td></tr>
+            <tr><td>Every statement ends with ;</td><td>$x = 5;</td></tr>
+            <tr><td>echo prints to screen</td><td>echo "Total: $x";</td></tr>
+            <tr><td>PHP is case-sensitive ($Name ≠ $name)</td><td>—</td></tr>
+          </table>
+          <div class="callout danger" style="margin-top:8px;">
+            <div class="callout-icon">🚨</div>
+            <div class="callout-body"><strong>PHP ≠ JavaScript!</strong><p>In PHP: "Hello" . " World" (dot joins strings). In JS: "Hello" + " World" (plus joins strings). Using + in PHP tries to do MATH.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="note-card">
+        <div class="note-card-header"><div class="note-icon" style="background:#f5f3ff;">🔢</div><h3>Math Functions</h3></div>
+        <div class="note-card-body">
+          <table class="prop-table">
+            <tr><th>Function</th><th>What it does</th></tr>
+            <tr><td>ceil(3.1)</td><td>→ 4 (rounds UP — exam critical!)</td></tr>
+            <tr><td>floor(3.9)</td><td>→ 3 (rounds down)</td></tr>
+            <tr><td>round(3.5)</td><td>→ 4 (standard rounding)</td></tr>
+            <tr><td>abs(-7)</td><td>→ 7 (removes negative sign)</td></tr>
+            <tr><td>max(10,20)</td><td>→ 20 (largest value)</td></tr>
+            <tr><td>min(10,20)</td><td>→ 10 (smallest value)</td></tr>
+          </table>
+          <div class="callout tip" style="margin-top:8px;">
+            <div class="callout-icon">✅</div>
+            <div class="callout-body"><strong>ceil() is the most important PHP function</strong><p>ceil(30/8) = ceil(3.75) = 4. You can't order 3.75 buses. ceil() rounds up to the next whole number.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHP FORMS -->
+<div id="php-forms" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge php">🐘 Forms</div>
+    <h3>HTML Form → PHP $_POST → Function — The Complete Flow</h3>
+    <pre>
+<div class="line-header"><span>INPUT.HTML — The form that sends data to PHP</span><span>HTML</span></div>
+<code><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>Bus Booking Calculator<span class="tag">&lt;/h2&gt;</span>
+  <span class="cmt">&lt;!-- action = PHP file name, method = POST --&gt;</span>
+  <span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="str">"bus.php"</span> <span class="attr">method</span>=<span class="str">"POST"</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;label&gt;</span>Number of Passengers:<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">name</span>=<span class="str">"passengers"</span><span class="tag">&gt;&lt;br&gt;&lt;br&gt;</span>
+
+    <span class="tag">&lt;label&gt;</span>Seat Capacity per Bus:<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">name</span>=<span class="str">"seatCapacity"</span><span class="tag">&gt;&lt;br&gt;&lt;br&gt;</span>
+
+    <span class="tag">&lt;label&gt;</span>Ticket Price per Seat (BDT):<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">name</span>=<span class="str">"ticketPrice"</span><span class="tag">&gt;&lt;br&gt;&lt;br&gt;</span>
+
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"submit"</span> <span class="attr">value</span>=<span class="str">"Calculate"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/form&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+    <div class="callout danger">
+      <div class="callout-icon">🚨</div>
+      <div class="callout-body"><strong>name="" in HTML must EXACTLY match $_POST["..."] in PHP</strong><p>If your input has name="passengers" then in PHP you must write $_POST["passengers"]. Even one capital letter difference = broken code.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHP CEIL PATTERN -->
+<div id="php-ceil" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge php">🐘 The ceil() Pattern — ALL PHP Q2 Questions</div>
+    <h3>Resource Allocation Formula — Same Logic Every Exam</h3>
+    <p>This pattern appeared in Fall 2024 (pizzas), Spring 2025 (venues), Summer 2025 (movie screens), Fall 2025 (workshops), and in your practice problems (buses, workshops). The formula NEVER changes.</p>
+    <div class="formula-box">
+<span class="f-comment">// THE 5-STEP FORMULA (memorize this order)</span>
+
+<span class="f-step">Step 1:</span> <span class="f-var">$totalUnitsNeeded</span> = $consumers × $demandPerConsumer      <span class="f-comment">// (if needed)</span>
+<span class="f-step">Step 2:</span> <span class="f-var">$totalBuses</span>       = <span class="f-fn">ceil</span>($passengers / $seatCapacity)    <span class="f-comment">// ALWAYS ceil()</span>
+<span class="f-step">Step 3:</span> <span class="f-var">$totalSeats</span>       = $totalBuses × $seatCapacity          <span class="f-comment">// Total capacity</span>
+<span class="f-step">Step 4:</span> <span class="f-var">$emptySeats</span>       = $totalSeats - $passengers            <span class="f-comment">// Waste count</span>
+<span class="f-step">Step 5:</span> <span class="f-var">$wastedMoney</span>      = $emptySeats × $ticketPrice            <span class="f-comment">// Waste cost</span>
+    </div>
+    <pre>
+<div class="line-header"><span>BUS.PHP — Complete PHP solution for Bus Booking Calculator</span><span>PHP</span></div>
+<code><span class="tag">&lt;?php</span>
+<span class="cmt">// Step 1: Retrieve from POST and cast to int</span>
+$passengers   = (<span class="fn">int</span>) $_POST[<span class="str">"passengers"</span>];
+$seatCapacity = (<span class="fn">int</span>) $_POST[<span class="str">"seatCapacity"</span>];
+$ticketPrice  = (<span class="fn">int</span>) $_POST[<span class="str">"ticketPrice"</span>];
+
+<span class="cmt">// Step 2: Define the function</span>
+<span class="kw">function</span> <span class="fn">calculateBus</span>($passengers, $seatCapacity, $ticketPrice) {
+
+    $totalBuses  = <span class="fn">ceil</span>($passengers / $seatCapacity);  <span class="cmt">// Round UP always</span>
+    $totalSeats  = $totalBuses * $seatCapacity;
+    $emptySeats  = $totalSeats - $passengers;
+    $wastedMoney = $emptySeats * $ticketPrice;
+
+    <span class="fn">echo</span> <span class="str">"Total Buses Needed: $totalBuses &lt;br&gt;"</span>;
+    <span class="fn">echo</span> <span class="str">"Empty Seats: $emptySeats &lt;br&gt;"</span>;
+    <span class="fn">echo</span> <span class="str">"Wasted Money (BDT): $wastedMoney &lt;br&gt;"</span>;
+}
+
+<span class="cmt">// Step 3: Call the function</span>
+<span class="fn">calculateBus</span>($passengers, $seatCapacity, $ticketPrice);
+<span class="tag">?&gt;</span></code></pre>
+    <div class="callout tip">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body"><strong>Adapt this for ANY resource allocation question</strong><p>Workshop seats? Replace "passengers" with "registrations", "seatCapacity" with "roomCapacity", "ticketPrice" with "regFee". The 5-step formula stays identical. The professor just changes the scenario name.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════
+     MySQL CRASH NOTES
+══════════════════════════════════════ -->
+<div class="section-title" style="margin-bottom:6px;"><div class="icon" style="background:#ecfeff;">🐬</div>MySQL Crash Notes</div>
+<p class="section-subtitle">Every MySQL exam question has 4 parts. Learn the template for each part — they repeat every semester.</p>
+
+<!-- MySQL CONNECTION -->
+<div id="mysql-connect" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge mysql">🐬 MySQL</div>
+    <h3>Connection + CREATE + INSERT — Write This First in Every Exam</h3>
+    <pre>
+<div class="line-header"><span>MYSQL SETUP — CREATE DATABASE, TABLE, INSERT (copy this pattern)</span><span>PHP + SQL</span></div>
+<code><span class="cmt">-- SQL (run in phpMyAdmin or include in PHP)</span>
+<span class="kw">CREATE DATABASE</span> city_hospital;
+<span class="kw">USE</span> city_hospital;
+
+<span class="kw">CREATE TABLE</span> appointment_records (
+    AppointmentID   <span class="fn">INT</span> <span class="kw">PRIMARY KEY</span>,
+    PatientName     <span class="fn">VARCHAR</span>(<span class="num">100</span>),
+    Department      <span class="fn">VARCHAR</span>(<span class="num">100</span>),
+    DoctorID        <span class="fn">INT</span>,
+    Fee             <span class="fn">INT</span>,
+    AppStatus       <span class="fn">VARCHAR</span>(<span class="num">20</span>)
+);
+
+<span class="kw">INSERT INTO</span> appointment_records
+    (AppointmentID, PatientName, Department, DoctorID, Fee, AppStatus)
+<span class="kw">VALUES</span>
+    (<span class="num">1</span>, <span class="str">'Tamanna Hossain'</span>, <span class="str">'Cardiology'</span>,   <span class="num">401</span>, <span class="num">800</span>,  <span class="str">'Completed'</span>),
+    (<span class="num">2</span>, <span class="str">'Rashed Karim'</span>,   <span class="str">'Cardiology'</span>,   <span class="num">401</span>, <span class="num">800</span>,  <span class="str">'Pending'</span>),
+    (<span class="num">3</span>, <span class="str">'Nadia Akter'</span>,    <span class="str">'Neurology'</span>,    <span class="num">402</span>, <span class="num">1200</span>, <span class="str">'Completed'</span>),
+    (<span class="num">4</span>, <span class="str">'Faruk Islam'</span>,    <span class="str">'Neurology'</span>,    <span class="num">402</span>, <span class="num">1200</span>, <span class="str">'Cancelled'</span>),
+    (<span class="num">5</span>, <span class="str">'Sadia Begum'</span>,    <span class="str">'Orthopedics'</span>,  <span class="num">403</span>, <span class="num">600</span>,  <span class="str">'Pending'</span>),
+    (<span class="num">6</span>, <span class="str">'Milon Hasan'</span>,    <span class="str">'Orthopedics'</span>,  <span class="num">403</span>, <span class="num">600</span>,  <span class="str">'Completed'</span>);</code></pre>
+
+    <pre>
+<div class="line-header"><span>PHP CONNECTION BOILERPLATE — Memorize this exactly</span><span>PHP</span></div>
+<code><span class="tag">&lt;?php</span>
+$servername = <span class="str">"localhost"</span>;
+$username   = <span class="str">"root"</span>;
+$password   = <span class="str">""</span>;           <span class="cmt">// Empty string for XAMPP default</span>
+$dbname     = <span class="str">"city_hospital"</span>;
+
+$conn = <span class="kw">new</span> <span class="fn">mysqli</span>($servername, $username, $password, $dbname);
+
+<span class="kw">if</span> ($conn->connect_error) {
+    <span class="fn">die</span>(<span class="str">"Connection failed: "</span> . $conn->connect_error);
+}
+
+<span class="cmt">// ... your SQL queries go here ...</span>
+
+$conn-><span class="fn">close</span>();   <span class="cmt">// Always close at the end</span>
+<span class="tag">?&gt;</span></code></pre>
+  </div>
+</div>
+
+<!-- MySQL SELECT -->
+<div id="mysql-select" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge mysql">🐬 SELECT</div>
+    <h3>SELECT Queries — GROUP BY, HAVING, ORDER BY (Part 1 & Part 4 of every exam)</h3>
+    <table class="qref-table" style="margin-bottom:14px;">
+      <tr><th>Operation</th><th>SQL Syntax</th><th>When to use</th></tr>
+      <tr><td>Count per group</td><td>SELECT col, COUNT(*) AS Total FROM t GROUP BY col</td><td>Part 1: "count per status"</td></tr>
+      <tr><td>Sum per group</td><td>SELECT col, SUM(Fee) AS TotalFee FROM t GROUP BY col</td><td>Part 4: "total fee per dept"</td></tr>
+      <tr><td>Filter groups</td><td>HAVING COUNT(*) > 1</td><td>Only show groups with more than N rows</td></tr>
+      <tr><td>Sort descending</td><td>ORDER BY TotalFee DESC</td><td>Part 4: "highest first"</td></tr>
+      <tr><td>Find max row</td><td>WHERE Fee = (SELECT MAX(Fee) FROM table)</td><td>"patient with highest fee"</td></tr>
+    </table>
+    <pre>
+<div class="line-header"><span>SELECT QUERIES + PHP DISPLAY — Part 1 and Part 4 templates</span><span>PHP + SQL</span></div>
+<code><span class="tag">&lt;?php</span>
+<span class="cmt">// ── PART 1: Count appointments per AppStatus ──</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 1: Appointments by Status&lt;/h3&gt;"</span>;
+
+$sql    = <span class="str">"SELECT AppStatus, COUNT(*) AS Total
+           FROM appointment_records
+           GROUP BY AppStatus"</span>;
+
+$result = $conn-><span class="fn">query</span>($sql);
+
+<span class="kw">if</span> ($result->num_rows > <span class="num">0</span>) {
+    <span class="kw">while</span> ($row = $result-><span class="fn">fetch_assoc</span>()) {
+        <span class="fn">echo</span> $row[<span class="str">"AppStatus"</span>] . <span class="str">": "</span> . $row[<span class="str">"Total"</span>] . <span class="str">"&lt;br&gt;"</span>;
+    }
+} <span class="kw">else</span> {
+    <span class="fn">echo</span> <span class="str">"No results found."</span>;
+}
+
+<span class="cmt">// ── PART 4: Total fee per Department, sorted highest first ──</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 4: Revenue per Department&lt;/h3&gt;"</span>;
+
+$sql    = <span class="str">"SELECT Department, SUM(Fee) AS TotalFee
+           FROM appointment_records
+           GROUP BY Department
+           ORDER BY TotalFee DESC"</span>;
+
+$result = $conn-><span class="fn">query</span>($sql);
+
+<span class="kw">if</span> ($result->num_rows > <span class="num">0</span>) {
+    <span class="kw">while</span> ($row = $result-><span class="fn">fetch_assoc</span>()) {
+        <span class="fn">echo</span> $row[<span class="str">"Department"</span>] . <span class="str">": BDT "</span> . $row[<span class="str">"TotalFee"</span>] . <span class="str">"&lt;br&gt;"</span>;
+    }
+}
+<span class="tag">?&gt;</span></code></pre>
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body"><strong>WHERE vs HAVING — The Exam Trap</strong><p>Use WHERE to filter ROWS before grouping: <code>WHERE Fee > 500</code>. Use HAVING to filter GROUPS after grouping: <code>HAVING COUNT(*) > 1</code>. Using WHERE with COUNT(*) causes an SQL error.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- MySQL UPDATE -->
+<div id="mysql-update" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge mysql">🐬 UPDATE</div>
+    <h3>UPDATE Queries — Part 2 and Part 3 of every exam</h3>
+    <p>Part 2 = Change a status/value based on conditions. Part 3 = Apply a % increase but cap the result.</p>
+    <pre>
+<div class="line-header"><span>UPDATE TEMPLATES — Part 2 & Part 3 patterns</span><span>PHP + SQL</span></div>
+<code><span class="tag">&lt;?php</span>
+<span class="cmt">// ── PART 2: Change status if Pending AND Fee < 700 ──</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 2: Waive low-fee pending appointments&lt;/h3&gt;"</span>;
+
+$sql = <span class="str">"UPDATE appointment_records
+        SET AppStatus = 'Waived'
+        WHERE AppStatus = 'Pending' AND Fee &lt; 700"</span>;
+
+<span class="kw">if</span> ($conn-><span class="fn">query</span>($sql) === <span class="kw">TRUE</span>) {
+    <span class="fn">echo</span> <span class="str">"Records updated successfully&lt;br&gt;"</span>;
+} <span class="kw">else</span> {
+    <span class="fn">echo</span> <span class="str">"Error: "</span> . $conn->error . <span class="str">"&lt;br&gt;"</span>;
+}
+
+<span class="cmt">// ── PART 3: Apply 10% surcharge, but only if result <= 1500 ──</span>
+<span class="cmt">//    The key: check the RESULT (Fee * 1.10), not just the current Fee</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 3: Apply 10% surcharge&lt;/h3&gt;"</span>;
+
+$sql = <span class="str">"UPDATE appointment_records
+        SET Fee = Fee * 1.10
+        WHERE Fee &gt; 900 AND (Fee * 1.10) &lt;= 1500"</span>;
+
+<span class="kw">if</span> ($conn-><span class="fn">query</span>($sql) === <span class="kw">TRUE</span>) {
+    <span class="fn">echo</span> <span class="str">"Surcharge applied successfully&lt;br&gt;"</span>;
+} <span class="kw">else</span> {
+    <span class="fn">echo</span> <span class="str">"Error: "</span> . $conn->error . <span class="str">"&lt;br&gt;"</span>;
+}
+
+<span class="cmt">// ── PART 2 VARIANT: Update MULTIPLE columns at once ──</span>
+<span class="cmt">//    (Hotel exam: Set PaymentStatus = Cancelled AND TotalBill = 0)</span>
+$sql = <span class="str">"UPDATE room_bookings
+        SET PaymentStatus = 'Cancelled', TotalBill = 0
+        WHERE PaymentStatus = 'Pending' AND NightsStayed &lt; 3"</span>;
+<span class="tag">?&gt;</span></code></pre>
+    <div class="callout danger">
+      <div class="callout-icon">🚨</div>
+      <div class="callout-body"><strong>NEVER forget the WHERE clause in UPDATE</strong><p>Writing <code>UPDATE table SET AppStatus = 'Waived'</code> without WHERE changes EVERY row in the entire table. Always add a WHERE condition.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- MySQL CASE -->
+<div id="mysql-case" class="anchor-target" style="margin-top:22px;">
+  <div class="full-code-section">
+    <div class="topic-badge mysql">🐬 CASE-WHEN</div>
+    <h3>CASE-WHEN Expression — For Labeling / Classifying Rows</h3>
+    <p>CASE is SQL's if-else. Used to add a label column based on a value. Appears in Part 4 of Hotel exam.</p>
+    <pre>
+<div class="line-header"><span>CASE-WHEN + HAVING — Hotel exam patterns</span><span>SQL</span></div>
+<code><span class="cmt">-- CASE-WHEN: Add a label based on TotalBill value</span>
+<span class="kw">SELECT</span> GuestName, RoomType, TotalBill,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN</span> TotalBill > <span class="num">15000</span>                         <span class="kw">THEN</span> <span class="str">'Premium'</span>
+        <span class="kw">WHEN</span> TotalBill >= <span class="num">5000</span> <span class="kw">AND</span> TotalBill <= <span class="num">15000</span>  <span class="kw">THEN</span> <span class="str">'Standard'</span>
+        <span class="kw">ELSE</span> <span class="str">'Budget'</span>
+    <span class="kw">END</span> <span class="kw">AS</span> BillCategory
+<span class="kw">FROM</span> room_bookings;
+
+<span class="cmt">-- HAVING: Only show RoomTypes booked more than once</span>
+<span class="kw">SELECT</span> RoomType, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> BookingCount
+<span class="kw">FROM</span> room_bookings
+<span class="kw">GROUP BY</span> RoomType
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) > <span class="num">1</span>;
+
+<span class="cmt">-- Simple queries (also tested directly in SQL)</span>
+<span class="cmt">-- a. All completed appointments:</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> appointment_records <span class="kw">WHERE</span> AppStatus = <span class="str">'Completed'</span>;
+
+<span class="cmt">-- b. Patient with highest fee:</span>
+<span class="kw">SELECT</span> PatientName, Fee <span class="kw">FROM</span> appointment_records
+<span class="kw">WHERE</span> Fee = (<span class="kw">SELECT</span> <span class="fn">MAX</span>(Fee) <span class="kw">FROM</span> appointment_records);
+
+<span class="cmt">-- c. Count appointments for DoctorID 402:</span>
+<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> appointment_records <span class="kw">WHERE</span> DoctorID = <span class="num">402</span>;</code></pre>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════
+     FULL SOLUTIONS
+══════════════════════════════════════ -->
+<div class="section-title" style="margin-bottom:6px;"><div class="icon" style="background:#fef2f2;">✅</div>Complete Exam Solutions</div>
+<p class="section-subtitle">Step-by-step solutions for every question pattern from past papers and practice problems.</p>
+
+<!-- SOL: NUMBER GUESSING -->
+<div id="sol-guessing" class="anchor-target exam-problem" style="margin-top:22px;">
+  <div class="exam-header">
+    <div class="exam-header-left"><h3>JS Solution 1 — Number Guessing Game (Fall 2024)</h3><p>Global state + Math.random + 5-attempt limit + input disabling</p></div>
+    <span class="exam-marks">10 Marks</span>
+  </div>
+  <div class="exam-body">
+    <div class="tag-list"><span class="tag-pill blue">addEventListener</span><span class="tag-pill orange">Math.random</span><span class="tag-pill red">disabled = true</span><span class="tag-pill green">global state</span></div>
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>secretNumber declared OUTSIDE the listener</h4><p>If it were inside, a new random number is generated on every click. It must be global so it stays fixed.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Check guesses >= MAX before checking correctness</h4><p>The out-of-guesses check happens FIRST. Otherwise the player might get a correct answer on attempt 6 after running out.</p></div></div>
+    <pre>
+<div class="line-header"><span>index.html</span><span>HTML</span></div>
+<code><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>Guess the Secret Number (500–5000)<span class="tag">&lt;/h2&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">id</span>=<span class="str">"guessInput"</span> <span class="attr">placeholder</span>=<span class="str">"Enter your guess"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">id</span>=<span class="str">"submitBtn"</span><span class="tag">&gt;</span>Submit<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="str">"result"</span><span class="tag">&gt;</span>Awaiting your first guess...<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="str">"script.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+    <pre>
+<div class="line-header"><span>script.js</span><span>JavaScript</span></div>
+<code><span class="cmt">// GLOBAL: Generated ONCE — stays fixed across all button clicks</span>
+<span class="kw">let</span> secretNumber = <span class="fn">Math</span>.<span class="fn">floor</span>(<span class="fn">Math</span>.<span class="fn">random</span>() * (5000 - 500 + 1)) + 500;
+<span class="kw">let</span> guesses = <span class="num">0</span>;
+<span class="kw">const</span> MAX_GUESSES = <span class="num">5</span>;
+
+<span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"submitBtn"</span>).<span class="fn">addEventListener</span>(<span class="str">"click"</span>, <span class="kw">function</span>() {
+
+    <span class="kw">let</span> inputField  = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"guessInput"</span>);
+    <span class="kw">let</span> resultLabel = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"result"</span>);
+    <span class="kw">let</span> userGuess   = <span class="fn">parseInt</span>(inputField.value);
+
+    <span class="kw">if</span> (<span class="fn">isNaN</span>(userGuess)) <span class="kw">return</span>;  <span class="cmt">// Ignore empty input</span>
+
+    guesses++;
+
+    <span class="cmt">// Check LIMIT before correctness</span>
+    <span class="kw">if</span> (guesses >= MAX_GUESSES && userGuess !== secretNumber) {
+        resultLabel.innerText = <span class="str">`Out of guesses! The number was ${secretNumber}.`</span>;
+        inputField.disabled = <span class="kw">true</span>;
+        <span class="kw">this</span>.disabled = <span class="kw">true</span>;  <span class="cmt">// 'this' = the button</span>
+        <span class="kw">return</span>;
+    }
+
+    <span class="kw">if</span> (userGuess > secretNumber) {
+        resultLabel.innerText = <span class="str">`Too High! Attempts: ${guesses}`</span>;
+    } <span class="kw">else if</span> (userGuess < secretNumber) {
+        resultLabel.innerText = <span class="str">`Too Low! Attempts: ${guesses}`</span>;
+    } <span class="kw">else</span> {
+        resultLabel.innerText = <span class="str">`Correct! You got it in ${guesses} attempt(s)!`</span>;
+        inputField.disabled = <span class="kw">true</span>;
+        <span class="kw">this</span>.disabled = <span class="kw">true</span>;
+    }
+
+    inputField.value = <span class="str">""</span>;
+});</code></pre>
+  </div>
+</div>
+
+<!-- SOL: PASSWORD -->
+<div id="sol-password" class="anchor-target exam-problem">
+  <div class="exam-header">
+    <div class="exam-header-left"><h3>JS Solution 2 — Password Strength Checker (Spring 2025)</h3><p>Regex testing + scoring system + attempt tracking</p></div>
+    <span class="exam-marks">10 Marks</span>
+  </div>
+  <div class="exam-body">
+    <div class="tag-list"><span class="tag-pill blue">Regex /[A-Z]/</span><span class="tag-pill orange">scoring</span><span class="tag-pill purple">attempt counter</span><span class="tag-pill red">length check</span></div>
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Always check minimum length FIRST, then return</h4><p>If password is too short, show error and <code>return</code> to stop the rest of the function from running.</p></div></div>
+    <pre>
+<div class="line-header"><span>script.js — Password Strength Checker</span><span>JavaScript</span></div>
+<code><span class="kw">let</span> attempts = <span class="num">0</span>;  <span class="cmt">// GLOBAL</span>
+
+<span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"checkBtn"</span>).<span class="fn">addEventListener</span>(<span class="str">"click"</span>, <span class="kw">function</span>() {
+
+    <span class="kw">let</span> pw    = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"passInput"</span>).value;
+    <span class="kw">let</span> label = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"output"</span>);
+
+    attempts++;
+
+    <span class="cmt">// Guard: minimum length</span>
+    <span class="kw">if</span> (pw.length < <span class="num">6</span>) {
+        label.innerText = <span class="str">"Error: Minimum 6 characters required."</span>;
+        <span class="kw">return</span>;
+    }
+
+    <span class="cmt">// Build score from multiple criteria</span>
+    <span class="kw">let</span> score = <span class="num">0</span>;
+    score += <span class="fn">Math</span>.<span class="fn">floor</span>(pw.length / <span class="num">2</span>) * <span class="num">10</span>;   <span class="cmt">// +10 per every 2 chars</span>
+    <span class="kw">if</span> (/[<span class="str">A-Z</span>]/.<span class="fn">test</span>(pw)) score += <span class="num">15</span>;         <span class="cmt">// Uppercase present</span>
+    <span class="kw">if</span> (/[<span class="str">a-z</span>]/.<span class="fn">test</span>(pw)) score += <span class="num">15</span>;         <span class="cmt">// Lowercase present</span>
+    <span class="kw">if</span> (/[<span class="str">0-9</span>]/.<span class="fn">test</span>(pw)) score += <span class="num">20</span>;         <span class="cmt">// Number present</span>
+    <span class="kw">if</span> (/[<span class="str">!@#$%^&*</span>]/.<span class="fn">test</span>(pw)) score += <span class="num">25</span>;  <span class="cmt">// Special char present</span>
+
+    <span class="cmt">// Classify strength</span>
+    <span class="kw">let</span> strength = <span class="str">""</span>;
+    <span class="kw">if</span>      (score <= <span class="num">30</span>) strength = <span class="str">"Very Weak"</span>;
+    <span class="kw">else if</span> (score <= <span class="num">50</span>) strength = <span class="str">"Weak"</span>;
+    <span class="kw">else if</span> (score <= <span class="num">70</span>) strength = <span class="str">"Medium"</span>;
+    <span class="kw">else if</span> (score <= <span class="num">90</span>) strength = <span class="str">"Strong"</span>;
+    <span class="kw">else</span>                  strength = <span class="str">"Very Strong"</span>;
+
+    <span class="cmt">// Special override for perfect score</span>
+    <span class="kw">if</span> (score >= <span class="num">100</span>) strength = <span class="str">"Perfect Password!"</span>;
+
+    <span class="cmt">// Special message if too many weak attempts</span>
+    <span class="kw">if</span> (attempts > <span class="num">8</span> && score <= <span class="num">70</span>) {
+        label.innerHTML = <span class="str">"Need practice! Suggestion: Add uppercase, numbers, and special characters."</span>;
+        <span class="kw">return</span>;
+    }
+
+    label.innerHTML = <span class="str">`Score: ${score} | Strength: ${strength}`</span>;
+});</code></pre>
+  </div>
+</div>
+
+<!-- SOL: CALORIE TRACKER -->
+<div id="sol-calorie" class="anchor-target exam-problem">
+  <div class="exam-header">
+    <div class="exam-header-left"><h3>JS Solution 3 — Calorie Tracker (Summer 2025)</h3><p>Running total + entry count + multi-condition feedback messages</p></div>
+    <span class="exam-marks">10 Marks</span>
+  </div>
+  <div class="exam-body">
+    <div class="tag-list"><span class="tag-pill blue">running total</span><span class="tag-pill orange">entry count</span><span class="tag-pill green">const GOAL</span><span class="tag-pill purple">clear input</span></div>
+    <pre>
+<div class="line-header"><span>script.js — Daily Calorie Tracker</span><span>JavaScript</span></div>
+<code><span class="kw">const</span> GOAL = <span class="num">2000</span>;        <span class="cmt">// GLOBAL constant</span>
+<span class="kw">let</span> totalCalories = <span class="num">0</span>;   <span class="cmt">// GLOBAL accumulator</span>
+<span class="kw">let</span> entryCount = <span class="num">0</span>;       <span class="cmt">// GLOBAL counter</span>
+
+<span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"addBtn"</span>).<span class="fn">addEventListener</span>(<span class="str">"click"</span>, <span class="kw">function</span>() {
+
+    <span class="kw">let</span> inputField = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"calInput"</span>);
+    <span class="kw">let</span> mealCal    = <span class="fn">parseInt</span>(inputField.value);
+
+    <span class="kw">if</span> (<span class="fn">isNaN</span>(mealCal) || mealCal <= <span class="num">0</span>) <span class="kw">return</span>;
+
+    totalCalories += mealCal;
+    entryCount++;
+
+    <span class="cmt">// Feedback based on running total</span>
+    <span class="kw">let</span> msg = <span class="str">""</span>;
+    <span class="kw">if</span>      (totalCalories <= <span class="num">800</span>)  msg = <span class="str">"You're off to a healthy start!"</span>;
+    <span class="kw">else if</span> (totalCalories <= <span class="num">1600</span>) msg = <span class="str">"Good progress, keep it balanced!"</span>;
+    <span class="kw">else if</span> (totalCalories <= <span class="num">1999</span>) msg = <span class="str">"Almost at your limit!"</span>;
+    <span class="kw">else</span>                             msg = <span class="str">"Goal reached! Stay mindful!"</span>;
+
+    <span class="cmt">// Override for frequent snacking</span>
+    <span class="kw">if</span> (entryCount > <span class="num">10</span> && totalCalories < GOAL) {
+        msg = <span class="str">"Be cautious of frequent snacking!"</span>;
+    }
+
+    <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"feedbackLabel"</span>).innerHTML =
+        <span class="str">`Total: ${totalCalories} / ${GOAL} &lt;br&gt; Feedback: ${msg}`</span>;
+
+    inputField.value = <span class="str">""</span>;  <span class="cmt">// Clear for next meal entry</span>
+});</code></pre>
+  </div>
+</div>
+
+<!-- SOL: BUS BOOKING -->
+<div id="sol-bus" class="anchor-target exam-problem">
+  <div class="exam-header">
+    <div class="exam-header-left"><h3>PHP Solution 4 — Bus Seat Booking Calculator (Practice Q1)</h3><p>HTML form → PHP with ceil() — standard resource allocation pattern</p></div>
+    <span class="exam-marks php">10 Marks</span>
+  </div>
+  <div class="exam-body">
+    <div class="tag-list"><span class="tag-pill purple">ceil()</span><span class="tag-pill blue">$_POST</span><span class="tag-pill orange">(int) casting</span><span class="tag-pill green">function</span></div>
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>How to adapt for ANY similar question</h4><p>Workshop Seat Planner (Q3)? Replace passengers→registrations, seatCapacity→roomCapacity, ticketPrice→regFee. The 5 calculation steps stay IDENTICAL.</p></div></div>
+    <pre>
+<div class="line-header"><span>input.html + bus.php — Complete Bus Booking Solution</span><span>HTML + PHP</span></div>
+<code><span class="cmt">&lt;!-- input.html --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;&lt;body&gt;</span>
+<span class="tag">&lt;h2&gt;</span>Bus Seat Booking Calculator<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="str">"bus.php"</span> <span class="attr">method</span>=<span class="str">"POST"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;label&gt;</span>Number of Passengers:<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">name</span>=<span class="str">"passengers"</span><span class="tag">&gt;&lt;br&gt;&lt;br&gt;</span>
+  <span class="tag">&lt;label&gt;</span>Seat Capacity per Bus:<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">name</span>=<span class="str">"seatCapacity"</span><span class="tag">&gt;&lt;br&gt;&lt;br&gt;</span>
+  <span class="tag">&lt;label&gt;</span>Ticket Price per Seat (BDT):<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">name</span>=<span class="str">"ticketPrice"</span><span class="tag">&gt;&lt;br&gt;&lt;br&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"submit"</span> <span class="attr">value</span>=<span class="str">"Calculate"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;</span>
+
+<span class="cmt">&lt;?php  /* bus.php */</span>
+
+$passengers   = (<span class="fn">int</span>) $_POST[<span class="str">"passengers"</span>];
+$seatCapacity = (<span class="fn">int</span>) $_POST[<span class="str">"seatCapacity"</span>];
+$ticketPrice  = (<span class="fn">int</span>) $_POST[<span class="str">"ticketPrice"</span>];
+
+<span class="kw">function</span> <span class="fn">calculateBus</span>($passengers, $seatCapacity, $ticketPrice) {
+
+    <span class="cmt">// Step 1: Total buses needed (ALWAYS ceil)</span>
+    $totalBuses  = <span class="fn">ceil</span>($passengers / $seatCapacity);
+
+    <span class="cmt">// Step 2: Total seats available</span>
+    $totalSeats  = $totalBuses * $seatCapacity;
+
+    <span class="cmt">// Step 3: Empty seats (waste)</span>
+    $emptySeats  = $totalSeats - $passengers;
+
+    <span class="cmt">// Step 4: Wasted money</span>
+    $wastedMoney = $emptySeats * $ticketPrice;
+
+    <span class="fn">echo</span> <span class="str">"&lt;h3&gt;Results:&lt;/h3&gt;"</span>;
+    <span class="fn">echo</span> <span class="str">"Minimum Buses Needed: $totalBuses &lt;br&gt;"</span>;
+    <span class="fn">echo</span> <span class="str">"Number of Empty Seats: $emptySeats &lt;br&gt;"</span>;
+    <span class="fn">echo</span> <span class="str">"Total Wasted Money (BDT): $wastedMoney &lt;br&gt;"</span>;
+}
+
+<span class="fn">calculateBus</span>($passengers, $seatCapacity, $ticketPrice);
+<span class="tag">?&gt;</span></code></pre>
+    <div class="callout tip">
+      <div class="callout-icon">✅</div>
+      <div class="callout-body"><strong>Test with Sample Data (always verify!)</strong><p>Passengers=130, Capacity=40, Price=350 → ceil(130/40)=ceil(3.25)=4 buses → 4×40=160 seats → 160-130=30 empty → 30×350=10500 BDT wasted. Matches the question's expected output ✓</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOL: HOSPITAL -->
+<div id="sol-hospital" class="anchor-target exam-problem">
+  <div class="exam-header">
+    <div class="exam-header-left"><h3>MySQL Solution 5 — Hospital Appointments (Practice Q2) — ALL 4 PARTS</h3><p>GROUP BY + UPDATE status + % surcharge + SUM by department</p></div>
+    <span class="exam-marks mysql">10 Marks</span>
+  </div>
+  <div class="exam-body">
+    <div class="tag-list"><span class="tag-pill teal">GROUP BY</span><span class="tag-pill blue">UPDATE WHERE</span><span class="tag-pill orange">Fee * 1.10</span><span class="tag-pill green">SUM + ORDER BY</span></div>
+    <pre>
+<div class="line-header"><span>hospital.php — All 4 Parts (Complete Solution)</span><span>PHP + SQL</span></div>
+<code><span class="tag">&lt;?php</span>
+$conn = <span class="kw">new</span> <span class="fn">mysqli</span>(<span class="str">"localhost"</span>, <span class="str">"root"</span>, <span class="str">""</span>, <span class="str">"city_hospital"</span>);
+<span class="kw">if</span> ($conn->connect_error) { <span class="fn">die</span>(<span class="str">"Connection failed: "</span> . $conn->connect_error); }
+
+<span class="cmt">// ══ SIMPLE SQL QUERIES (answer directly in SQL) ══</span>
+<span class="cmt">// a. All completed appointments:</span>
+<span class="cmt">//    SELECT * FROM appointment_records WHERE AppStatus = 'Completed';</span>
+<span class="cmt">// b. Patient with highest fee:</span>
+<span class="cmt">//    SELECT PatientName, Fee FROM appointment_records WHERE Fee = (SELECT MAX(Fee) FROM appointment_records);</span>
+<span class="cmt">// c. Count for DoctorID 402:</span>
+<span class="cmt">//    SELECT COUNT(*) FROM appointment_records WHERE DoctorID = 402;</span>
+
+<span class="cmt">// ══ PART 1: Count appointments per AppStatus ══</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 1: Appointments by Status&lt;/h3&gt;"</span>;
+$sql    = <span class="str">"SELECT AppStatus, COUNT(*) AS Total
+           FROM appointment_records
+           GROUP BY AppStatus"</span>;
+$result = $conn-><span class="fn">query</span>($sql);
+<span class="kw">if</span> ($result->num_rows > <span class="num">0</span>) {
+    <span class="kw">while</span> ($row = $result-><span class="fn">fetch_assoc</span>()) {
+        <span class="fn">echo</span> $row[<span class="str">"AppStatus"</span>] . <span class="str">": "</span> . $row[<span class="str">"Total"</span>] . <span class="str">"&lt;br&gt;"</span>;
+    }
+}
+
+<span class="cmt">// ══ PART 2: Change Pending + Fee < 700 to 'Waived' ══</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 2: Waive low-fee pending appointments&lt;/h3&gt;"</span>;
+$sql = <span class="str">"UPDATE appointment_records
+        SET AppStatus = 'Waived'
+        WHERE AppStatus = 'Pending' AND Fee &lt; 700"</span>;
+<span class="kw">if</span> ($conn-><span class="fn">query</span>($sql) === <span class="kw">TRUE</span>) {
+    <span class="fn">echo</span> <span class="str">"Records updated: "</span> . $conn->affected_rows . <span class="str">"&lt;br&gt;"</span>;
+} <span class="kw">else</span> { <span class="fn">echo</span> <span class="str">"Error: "</span> . $conn->error; }
+
+<span class="cmt">// ══ PART 3: Apply 10% surcharge if Fee > 900 AND result <= 1500 ══</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 3: Apply 10% surcharge&lt;/h3&gt;"</span>;
+$sql = <span class="str">"UPDATE appointment_records
+        SET Fee = Fee * 1.10
+        WHERE Fee &gt; 900 AND (Fee * 1.10) &lt;= 1500"</span>;
+<span class="cmt">//  ^check current   ^check the RESULT, not the current value</span>
+<span class="kw">if</span> ($conn-><span class="fn">query</span>($sql) === <span class="kw">TRUE</span>) {
+    <span class="fn">echo</span> <span class="str">"Surcharge applied to "</span> . $conn->affected_rows . <span class="str">" record(s)&lt;br&gt;"</span>;
+} <span class="kw">else</span> { <span class="fn">echo</span> <span class="str">"Error: "</span> . $conn->error; }
+
+<span class="cmt">// ══ PART 4: Total fee per Department, highest first ══</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 4: Revenue by Department&lt;/h3&gt;"</span>;
+$sql    = <span class="str">"SELECT Department, SUM(Fee) AS TotalFee
+           FROM appointment_records
+           GROUP BY Department
+           ORDER BY TotalFee DESC"</span>;
+$result = $conn-><span class="fn">query</span>($sql);
+<span class="kw">if</span> ($result->num_rows > <span class="num">0</span>) {
+    <span class="kw">while</span> ($row = $result-><span class="fn">fetch_assoc</span>()) {
+        <span class="fn">echo</span> $row[<span class="str">"Department"</span>] . <span class="str">": BDT "</span> . $row[<span class="str">"TotalFee"</span>] . <span class="str">"&lt;br&gt;"</span>;
+    }
+}
+
+$conn-><span class="fn">close</span>();
+<span class="tag">?&gt;</span></code></pre>
+  </div>
+</div>
+
+<!-- SOL: HOTEL -->
+<div id="sol-hotel" class="anchor-target exam-problem">
+  <div class="exam-header">
+    <div class="exam-header-left"><h3>MySQL Solution 6 — Hotel Room Bookings (Practice Q4) — ALL 4 PARTS</h3><p>HAVING + multi-column UPDATE + % tax + CASE-WHEN label</p></div>
+    <span class="exam-marks mysql">10 Marks</span>
+  </div>
+  <div class="exam-body">
+    <div class="tag-list"><span class="tag-pill teal">HAVING COUNT > 1</span><span class="tag-pill blue">two-column UPDATE</span><span class="tag-pill orange">TotalBill * 1.05</span><span class="tag-pill purple">CASE-WHEN</span></div>
+    <pre>
+<div class="line-header"><span>hotel.php — All 4 Parts (Complete Solution)</span><span>PHP + SQL</span></div>
+<code><span class="tag">&lt;?php</span>
+$conn = <span class="kw">new</span> <span class="fn">mysqli</span>(<span class="str">"localhost"</span>, <span class="str">"root"</span>, <span class="str">""</span>, <span class="str">"sunset_hotel"</span>);
+<span class="kw">if</span> ($conn->connect_error) { <span class="fn">die</span>(<span class="str">"Connection failed: "</span> . $conn->connect_error); }
+
+<span class="cmt">// ══ PART 1: RoomTypes with MORE THAN ONE booking (HAVING) ══</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 1: Popular Room Types&lt;/h3&gt;"</span>;
+$sql    = <span class="str">"SELECT RoomType, COUNT(*) AS BookingCount
+           FROM room_bookings
+           GROUP BY RoomType
+           HAVING COUNT(*) &gt; 1"</span>;
+$result = $conn-><span class="fn">query</span>($sql);
+<span class="kw">if</span> ($result->num_rows > <span class="num">0</span>) {
+    <span class="kw">while</span> ($row = $result-><span class="fn">fetch_assoc</span>()) {
+        <span class="fn">echo</span> $row[<span class="str">"RoomType"</span>] . <span class="str">": "</span> . $row[<span class="str">"BookingCount"</span>] . <span class="str">" bookings&lt;br&gt;"</span>;
+    }
+}
+
+<span class="cmt">// ══ PART 2: If Pending AND NightsStayed < 3 → set Cancelled + TotalBill = 0 ══</span>
+<span class="cmt">//   UPDATE TWO COLUMNS at once — use a comma between them in SET</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 2: Cancel short pending bookings&lt;/h3&gt;"</span>;
+$sql = <span class="str">"UPDATE room_bookings
+        SET PaymentStatus = 'Cancelled', TotalBill = 0
+        WHERE PaymentStatus = 'Pending' AND NightsStayed &lt; 3"</span>;
+<span class="kw">if</span> ($conn-><span class="fn">query</span>($sql) === <span class="kw">TRUE</span>) {
+    <span class="fn">echo</span> <span class="str">"Updated "</span> . $conn->affected_rows . <span class="str">" record(s)&lt;br&gt;"</span>;
+} <span class="kw">else</span> { <span class="fn">echo</span> <span class="str">"Error: "</span> . $conn->error; }
+
+<span class="cmt">// ══ PART 3: Apply 5% tax if TotalBill > 10000 AND result <= 20000 ══</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 3: Apply 5% tax&lt;/h3&gt;"</span>;
+$sql = <span class="str">"UPDATE room_bookings
+        SET TotalBill = TotalBill * 1.05
+        WHERE TotalBill &gt; 10000 AND (TotalBill * 1.05) &lt;= 20000"</span>;
+<span class="kw">if</span> ($conn-><span class="fn">query</span>($sql) === <span class="kw">TRUE</span>) {
+    <span class="fn">echo</span> <span class="str">"Tax applied&lt;br&gt;"</span>;
+} <span class="kw">else</span> { <span class="fn">echo</span> <span class="str">"Error: "</span> . $conn->error; }
+
+<span class="cmt">// ══ PART 4: Label each booking as Premium / Standard / Budget ══</span>
+<span class="fn">echo</span> <span class="str">"&lt;h3&gt;Part 4: Bill Category Labels&lt;/h3&gt;"</span>;
+$sql    = <span class="str">"SELECT GuestName, RoomType, TotalBill,
+               CASE
+                   WHEN TotalBill &gt; 15000                            THEN 'Premium'
+                   WHEN TotalBill &gt;= 5000 AND TotalBill &lt;= 15000    THEN 'Standard'
+                   ELSE 'Budget'
+               END AS BillCategory
+           FROM room_bookings"</span>;
+$result = $conn-><span class="fn">query</span>($sql);
+<span class="kw">if</span> ($result->num_rows > <span class="num">0</span>) {
+    <span class="kw">while</span> ($row = $result-><span class="fn">fetch_assoc</span>()) {
+        <span class="fn">echo</span> $row[<span class="str">"GuestName"</span>] . <span class="str">" - "</span>
+           . $row[<span class="str">"RoomType"</span>]  . <span class="str">" - BDT "</span>
+           . $row[<span class="str">"TotalBill"</span>] . <span class="str">" ("</span>
+           . $row[<span class="str">"BillCategory"</span>] . <span class="str">")&lt;br&gt;"</span>;
+    }
+}
+
+$conn-><span class="fn">close</span>();
+<span class="tag">?&gt;</span></code></pre>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ════════════ BOILERPLATES ════════════ -->
+<div id="boilerplate" class="anchor-target">
+  <div class="section-title"><div class="icon" style="background:#f0fdf4;">🚀</div>Exam Boilerplates — Memorize These</div>
+  <p class="section-subtitle">Write these first in the exam before starting to think about the logic.</p>
+
+  <div class="notes-grid">
+    <div class="note-card">
+      <div class="note-card-header"><div class="note-icon" style="background:#fef9c3;">🟡</div><h3>JS Boilerplate (index.html + script.js)</h3></div>
+      <div class="note-card-body" style="padding:0;">
+        <pre style="margin:0;border-radius:0 0 12px 12px;">
+<code style="font-size:11px;"><span class="cmt">/* index.html */</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;&lt;body&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">id</span>=<span class="str">"inputField"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">id</span>=<span class="str">"submitBtn"</span><span class="tag">&gt;</span>Submit<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="str">"output"</span><span class="tag">&gt;&lt;/div&gt;</span>
+  <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="str">"script.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;&lt;/html&gt;</span>
+
+<span class="cmt">/* script.js */</span>
+<span class="kw">let</span> count = <span class="num">0</span>;  <span class="cmt">// GLOBAL state</span>
+
+<span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"submitBtn"</span>)
+  .<span class="fn">addEventListener</span>(<span class="str">"click"</span>, <span class="kw">function</span>() {
+    <span class="kw">let</span> val = <span class="fn">parseInt</span>(
+      <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"inputField"</span>).value
+    );
+    <span class="kw">if</span> (<span class="fn">isNaN</span>(val)) <span class="kw">return</span>;
+    count++;
+    <span class="cmt">// ... logic here ...</span>
+    <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"output"</span>)
+      .innerHTML = <span class="str">`Count: ${count}`</span>;
+  });</code></pre>
+      </div>
+    </div>
+    <div class="note-card">
+      <div class="note-card-header"><div class="note-icon" style="background:#f5f3ff;">🐘</div><h3>PHP Boilerplate (input.html + process.php)</h3></div>
+      <div class="note-card-body" style="padding:0;">
+        <pre style="margin:0;border-radius:0 0 12px 12px;">
+<code style="font-size:11px;"><span class="cmt">&lt;!-- input.html --&gt;</span>
+<span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="str">"process.php"</span> <span class="attr">method</span>=<span class="str">"POST"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">name</span>=<span class="str">"field1"</span><span class="tag">&gt;&lt;br&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">name</span>=<span class="str">"field2"</span><span class="tag">&gt;&lt;br&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">name</span>=<span class="str">"field3"</span><span class="tag">&gt;&lt;br&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"submit"</span> <span class="attr">value</span>=<span class="str">"Calculate"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/form&gt;</span>
+
+<span class="cmt">&lt;?php  /* process.php */</span>
+$f1 = (<span class="fn">int</span>) $_POST[<span class="str">"field1"</span>];
+$f2 = (<span class="fn">int</span>) $_POST[<span class="str">"field2"</span>];
+$f3 = (<span class="fn">int</span>) $_POST[<span class="str">"field3"</span>];
+
+<span class="kw">function</span> <span class="fn">calculate</span>($a, $b, $c) {
+    $total = <span class="fn">ceil</span>($a / $b);
+    <span class="fn">echo</span> <span class="str">"Result: $total"</span>;
+}
+<span class="fn">calculate</span>($f1, $f2, $f3);
+<span class="tag">?&gt;</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTER QUICK REF -->
+  <div style="margin-top:24px;">
+    <div class="section-title" style="margin-bottom:12px;font-size:17px;"><div class="icon" style="background:#f8f9fa;">⚡</div>Master Quick Reference — Last-Minute Cheat Sheet</div>
+    <table class="qref-table">
+      <tr><th>If you need to...</th><th>Write this</th><th>Common mistake</th></tr>
+      <tr><td>Declare global variable in JS</td><td>let x = 0; (outside all functions, at top of file)</td><td>Putting it inside addEventListener = resets every click</td></tr>
+      <tr><td>Generate random 1–100 in JS</td><td>Math.floor(Math.random() * 100) + 1</td><td>Forgetting +1 makes range 0–99, not 1–100</td></tr>
+      <tr><td>Lock input/button in JS</td><td>inputField.disabled = true; this.disabled = true;</td><td>Only locking one, not both</td></tr>
+      <tr><td>Update DOM output in JS</td><td>document.getElementById("id").innerHTML = `...${var}...`</td><td>Using single quotes '' instead of backticks `` for template literals</td></tr>
+      <tr><td>Test regex in JS</td><td>/[A-Z]/.test(string) → returns true/false</td><td>Writing test.(/[A-Z]/) — wrong order</td></tr>
+      <tr><td>Get form data in PHP</td><td>$x = (int) $_POST["fieldname"];</td><td>name="" in HTML doesn't match key in $_POST["..."]</td></tr>
+      <tr><td>Round UP in PHP</td><td>ceil($a / $b)</td><td>Using round() — round(3.2) = 3, ceil(3.2) = 4</td></tr>
+      <tr><td>Connect to MySQL in PHP</td><td>$conn = new mysqli("localhost","root","",$dbname);</td><td>Forgetting to check connect_error, forgetting close()</td></tr>
+      <tr><td>Loop through SQL results</td><td>while ($row = $result->fetch_assoc()) { echo $row["col"]; }</td><td>Using $result["col"] directly instead of $row["col"]</td></tr>
+      <tr><td>Count per group in SQL</td><td>SELECT col, COUNT(*) AS Total FROM t GROUP BY col</td><td>Forgetting GROUP BY — returns only one row</td></tr>
+      <tr><td>Filter groups (not rows)</td><td>HAVING COUNT(*) > 1 (after GROUP BY)</td><td>Using WHERE COUNT(*) > 1 — causes SQL error</td></tr>
+      <tr><td>Sort highest first in SQL</td><td>ORDER BY colName DESC</td><td>Forgetting DESC — default is ascending (lowest first)</td></tr>
+      <tr><td>Apply % increase in SQL</td><td>SET Fee = Fee * 1.10 WHERE (Fee * 1.10) <= 1500</td><td>Only checking current value, not the computed result</td></tr>
+      <tr><td>Update 2 columns in one query</td><td>SET col1 = 'X', col2 = 0 WHERE condition</td><td>Writing two separate UPDATE statements</td></tr>
+      <tr><td>Add label to SELECT in SQL</td><td>CASE WHEN x>100 THEN 'High' ELSE 'Low' END AS Label</td><td>Forgetting END or AS Label at the end</td></tr>
+    </table>
+  </div>
+
+  <div class="callout tip" style="margin-top:24px;">
+    <div class="callout-icon">🏆</div>
+    <div class="callout-body"><strong>Final 10-Minute Strategy Before the Exam</strong><p>Write down from memory: (1) JS global variable + addEventListener template, (2) PHP connection boilerplate, (3) The 5-step ceil() formula. If you can write those 3 things from memory, you can answer any question in this exam. The professor changes the scenario (buses, hotels, hospitals) but the code structure NEVER changes. You've got this! 💪</p></div>
+  </div>
+</div>
+
+</div><!-- end content -->
+</div><!-- end main -->
+</body>
+</html>
